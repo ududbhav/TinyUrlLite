@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TinyURLite</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        input { padding: 10px; width: 300px; }
+        button { padding: 10px 20px; margin-left: 10px; }
+        p { margin-top: 20px; font-size: 18px; }
+        a { color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>TinyURLite</h1>
+    <form id="shortenForm">
+        <input type="text" id="original_url" placeholder="Enter URL here" required>
+        <button type="submit">Shorten</button>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        const form = document.getElementById('shortenForm');
+        const result = document.getElementById('result');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = document.getElementById('original_url').value;
+            const response = await fetch('/shorten', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ original_url: url })
+            });
+            const data = await response.json();
+            if (data.short_url) result.innerHTML = `Short URL: <a href="${data.short_url}" target="_blank">${data.short_url}</a>`;
+            else if (data.error) result.textContent = data.error;
+        });
+    </script>
+</body>
+</html>

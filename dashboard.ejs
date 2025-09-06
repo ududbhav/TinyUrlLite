@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TinyURLite Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f4f4f4; }
+        a { text-decoration: none; color: #3498db; }
+    </style>
+</head>
+<body>
+    <h1>TinyURLite Dashboard</h1>
+    <table>
+        <tr>
+            <th>Short URL</th>
+            <th>Original URL</th>
+            <th>Clicks</th>
+        </tr>
+        <% urls.forEach(url => { %>
+            <tr>
+                <td><a href="/<%= url.short_code %>" target="_blank">/<%= url.short_code %></a></td>
+                <td><%= url.original_url %></td>
+                <td><%= url.clicks %></td>
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
